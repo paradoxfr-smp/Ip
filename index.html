@@ -60,6 +60,7 @@
             border-radius: 10px;
             display: inline-block;
             color: #F39C12; /* Bright yellow for visibility */
+            visibility: hidden; /* Initially hide the IP */
         }
 
         .ip-btn {
@@ -104,13 +105,23 @@
         <img src="https://cdn.discordapp.com/attachments/1453352878969323551/1457488835351937034/ChatGPT_Image_Jan_4_2026_07_19_22_PM.png?ex=695c2fc1&is=695ade41&hm=e827a8928924dd48ed184dd6e1d169cf80fe6b3b707a9538bdc1c2fdbe243828" alt="ParadoxFR Logo" class="logo">
 
         <h1 class="minecraft-style">Bienvenue sur ParadoxFR SMP</h1>
-        <p class="minecraft-style">Connectez-vous à notre serveur Minecraft avec l'IP ci-dessous!</p>
+        <p class="minecraft-style">Cliquez ci-dessous pour afficher l'IP du serveur Minecraft !</p>
 
         <!-- Minecraft IP Section -->
-        <div class="ip-section minecraft-style">
+        <button class="ip-btn" onclick="revealIP()">Révéler l'IP du serveur</button>
+
+        <!-- IP Box (Initially hidden) -->
+        <div class="ip-section minecraft-style" id="ipBox">
             <p>IP du serveur Minecraft: <strong>paradoxfrsmp.minekeep.gg</strong></p>
-            <a href="minecraft://paradoxfrsmp.minekeep.gg" class="ip-btn">Se connecter au serveur</a>
         </div>
     </div>
+
+    <script>
+        // Function to reveal the IP when the button is clicked
+        function revealIP() {
+            var ipBox = document.getElementById('ipBox');
+            ipBox.style.visibility = 'visible'; // Make the IP box visible
+        }
+    </script>
 </body>
 </html>
